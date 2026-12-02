@@ -220,55 +220,15 @@ fbq('track', 'PageView');
       display: flex; flex-direction: column; gap: 12px;
       max-width: 360px; margin: 0 auto;
     }
-    .gate-label {
-      font-family: var(--font-sans); font-size: 12px; font-weight: 600;
-      letter-spacing: 0.14em; text-transform: uppercase;
-      color: var(--color-heading); text-align: left; margin-bottom: -4px;
-    }
-    .gate-label strong {
-      color: var(--color-accent); font-weight: 700;
-      border-bottom: 1px solid var(--color-accent);
-    }
     .gate-form input {
-      background: #fffdf8;
-      border: 2px solid var(--color-accent);
+      background: rgba(253, 250, 244, 0.9);
+      border: 1px solid var(--color-accent);
       color: var(--color-heading); font-family: var(--font-sans);
-      font-size: 16px; padding: 17px 20px; outline: none;
-      transition: border-color 0.25s, box-shadow 0.25s; width: 100%; border-radius: 2px;
-      box-shadow: 0 0 0 4px rgba(197, 168, 128, 0.18), 0 8px 24px rgba(74, 52, 40, 0.08);
-      animation: gateGlow 2.4s ease-in-out infinite;
+      font-size: 16px; padding: 16px 20px; outline: none;
+      transition: border-color 0.25s; width: 100%; border-radius: 2px;
     }
-    .gate-form input::placeholder { color: #b5a690; }
-    .gate-form input:focus {
-      border-color: var(--color-heading); animation: none;
-      box-shadow: 0 0 0 5px rgba(197, 168, 128, 0.28), 0 8px 24px rgba(74, 52, 40, 0.10);
-    }
-    @keyframes gateGlow {
-      0%, 100% { box-shadow: 0 0 0 4px rgba(197, 168, 128, 0.14), 0 8px 24px rgba(74, 52, 40, 0.06); }
-      50%      { box-shadow: 0 0 0 8px rgba(197, 168, 128, 0.26), 0 8px 24px rgba(74, 52, 40, 0.10); }
-    }
-    @media (prefers-reduced-motion: reduce) { .gate-form input { animation: none; } }
-    .gate-notice {
-      margin-top: 10px; text-align: left;
-      background: rgba(197, 168, 128, 0.12);
-      border-left: 3px solid var(--color-accent);
-      padding: 14px 16px 12px; border-radius: 2px;
-    }
-    .gate-notice-title {
-      font-size: 11px; font-weight: 600; letter-spacing: 0.16em;
-      text-transform: uppercase; color: var(--color-heading); margin-bottom: 8px;
-    }
-    .gate-notice ul { list-style: none; margin: 0; padding: 0; }
-    .gate-notice li {
-      position: relative; padding-left: 14px;
-      font-size: 13px; line-height: 1.65; color: #5D4037;
-    }
-    .gate-notice li + li { margin-top: 4px; }
-    .gate-notice li::before {
-      content: ""; position: absolute; left: 0; top: 0.7em;
-      width: 5px; height: 5px; border-radius: 50%; background: var(--color-accent);
-    }
-    .gate-notice strong { color: var(--color-heading); font-weight: 600; }
+    .gate-form input::placeholder { color: var(--color-muted); }
+    .gate-form input:focus { border-color: var(--color-heading); }
     .btn-primary {
       background: var(--color-heading); color: var(--color-bg);
       border: none; font-family: var(--font-sans); font-size: 13px;
@@ -1075,27 +1035,17 @@ fbq('track', 'PageView');
     </p>
 
     <form class="gate-form" id="gate-form" onsubmit="submitEmail(event)">
-      <label for="email-input" class="gate-label">
-        Email <strong>cá nhân</strong> bạn mở mỗi ngày
-      </label>
       <input
         type="email"
         id="email-input"
-        placeholder="vd: tenban@gmail.com"
+        placeholder="Email bạn dùng hằng ngày"
+        aria-label="Email bạn dùng hằng ngày"
         required
         autocomplete="email"
       />
       <p id="gate-error" style="display:none; color:#c0392b; font-size:13px; margin:0; text-align:left;"></p>
       <button type="submit" class="btn-primary">Nhận Kết Quả Chẩn Đoán →</button>
-
-      <div class="gate-notice" role="note">
-        <div class="gate-notice-title">Sau khi gửi — kiểm tra hộp thư</div>
-        <ul>
-          <li>Thư đến trong <strong>1–3 phút</strong>.</li>
-          <li>Không thấy trong Hộp thư đến? Mở mục <strong>Spam</strong> hoặc <strong>Quảng cáo / Promotions</strong>.</li>
-          <li>Nếu thư nằm ở đó, bấm <strong>“Không phải spam”</strong> để các thư sau đến đúng chỗ.</li>
-        </ul>
-      </div>
+      <p class="gate-micro">Thư đến sau 1–3 phút. Không thấy trong Hộp thư đến thì xem tab Quảng cáo hoặc Spam.</p>
     </form>
 
     <div class="gate-tags">
